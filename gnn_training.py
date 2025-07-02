@@ -105,18 +105,21 @@ def train_loop(config_train, config, epochs=1000, freeze=[],
                ini_patience=200, node_features=9,
                ):   
 
-    x_features = ["dE_nRT",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
-    scale_x_features_with=["log_value",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
+    #x_features = ["dE_nRT",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
+    #scale_x_features_with=["log_value",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
+    x_features = config["x_features"]
+    scale_x_features_with = config["scale_x_features_with"]
+    y_features = config["y_features"]
     
     data_train = dataset( config["data_path_train"], config["data_csv_train"], log_transform=False,
          x_features=x_features,
-         y_features=["log_value"],
+         y_features=y_features,
          keep_features=["log_a","temperature","log_viscosity","a00","identifier","iupac_name","family","graph_id"],
          scale_x_features_with=scale_x_features_with,
          keepXY=False )
     data_val = dataset( config["data_path_val"], config["data_csv_val"], log_transform=False,
          x_features=x_features,
-         y_features=["log_value"],
+         y_features=y_features,
          keep_features=["log_a","temperature","log_viscosity","a00","identifier","iupac_name","family","graph_id"],
          scale_x_features_with=scale_x_features_with,
          keepXY=False )
@@ -292,24 +295,27 @@ def best_model(config, exp_error=True):
     except shutil.SameFileError:
         print("checkpoint copy failed (probably already the same file.)")
 
-    x_features = ["dE_nRT",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
-    scale_x_features_with=["log_value",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']    
+    #x_features = ["dE_nRT",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
+    #scale_x_features_with=["log_value",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']    
+    x_features = config["x_features"]
+    scale_x_features_with = config["scale_x_features_with"]
+    y_features = config["y_features"]
     
     data_train = dataset( config["data_path_train"], config["data_csv_train"], log_transform=False,
          x_features=x_features,
-         y_features=["log_value"],
+         y_features=y_features,
          keep_features=["log_a","temperature","log_viscosity","a00","identifier","iupac_name","family","graph_id"],
          scale_x_features_with=scale_x_features_with,
          keepXY=True )
     data_val = dataset( config["data_path_val"], config["data_csv_val"], log_transform=False,
          x_features=x_features,
-         y_features=["log_value"],
+         y_features=y_features,
          keep_features=["log_a","temperature","log_viscosity","a00","identifier","iupac_name","family","graph_id"],
          scale_x_features_with=scale_x_features_with,
          keepXY=True )
     data_test = dataset( config["data_path_test"], config["data_csv_val"], log_transform=False,
          x_features=x_features,
-         y_features=["log_value"],
+         y_features=y_features,
          keep_features=["log_a","temperature","log_viscosity","a00","identifier","iupac_name","family","graph_id"],
          scale_x_features_with=scale_x_features_with,
          keepXY=True )
@@ -396,24 +402,27 @@ def plot_result(config):
     #cpath = os.path.join(config["model_path"], "checkpoint.pt")
     #config["checkpoint_path"] = cpath
 
-    x_features = ["dE_nRT",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
-    scale_x_features_with=["log_value",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
+    #x_features = ["dE_nRT",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']
+    #scale_x_features_with=["log_value",'MD_density', 'MD_FV', 'MD_Rg', 'MD_SP_E', 'MD_SP_V', 'MD_SP', 'MD_HV', 'MD_RMSD']    
+    x_features = config["x_features"]
+    scale_x_features_with = config["scale_x_features_with"]
+    y_features = config["y_features"]
     
     data_train = dataset( config["data_path_train"], config["data_csv_train"], log_transform=False,
          x_features=x_features,
-         y_features=["log_value"],
+         y_features=y_features,
          keep_features=["log_a","temperature","log_viscosity","a00","identifier","iupac_name","family","graph_id"],
          scale_x_features_with=scale_x_features_with,
          keepXY=True )
     data_val = dataset( config["data_path_val"], config["data_csv_val"], log_transform=False,
          x_features=x_features,
-         y_features=["log_value"],
+         y_features=y_features,
          keep_features=["log_a","temperature","log_viscosity","a00","identifier","iupac_name","family","graph_id"],
          scale_x_features_with=scale_x_features_with,
          keepXY=True )
     data_test = dataset( config["data_path_test"], config["data_csv_val"], log_transform=False,
          x_features=x_features,
-         y_features=["log_value"],
+         y_features=y_features,
          keep_features=["log_a","temperature","log_viscosity","a00","identifier","iupac_name","family","graph_id"],
          scale_x_features_with=scale_x_features_with,
          keepXY=True )

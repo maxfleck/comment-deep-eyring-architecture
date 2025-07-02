@@ -52,10 +52,14 @@ def minmax_from_json(filename):
 
 
 class GraphDataset(InMemoryDataset):
-    def __init__(self, root):
+    def __init__(self, root, scaler_path=""):
         super().__init__(root)
         self.load(self.processed_paths[0])
-        self.scaler = joblib.load(self.processed_paths[1])
+        if scaler_path:
+            self.scaler_path = os.path.join(scaler_path,'graph_scaler.gz')
+        else:
+            self.scaler_path = self.processed_paths[1]
+        self.scaler = joblib.load(self.scaler_path)
         self.info_df = pd.read_csv(self.processed_paths[2])
         self.identifier = "isomeric_smiles"
         return
@@ -163,15 +167,20 @@ class dataset(Dataset):
     def __init__(self, root, data_csv, log_transform=True,
                  x_features=["temperature", "resd_entropy"],
                  y_features=["log_value"],
+                 scaler_path="",
                  keep_features=["identifier","iupac_name", "cas","family","graph_id"],
                  keepXY=False, scale_x_features_with=[],
                  ):
         self.root = root
+        if scaler_path:
+            self.scaler_path = scaler_path
+        else:
+            self.scaler_path = os.path.join(self.root, "processed")
         self.x_features = x_features
         self.y_features = y_features
         self.keep_features = keep_features
 
-        self.graph_data = GraphDataset(self.root)
+        self.graph_data = GraphDataset(self.root,self.scaler_path)
         self.identifier = self.graph_data.identifier
         
         data_csv_processed = os.path.join(self.root, "processed",data_csv)
@@ -207,8 +216,8 @@ class dataset(Dataset):
             self.Y = None         
 
         # norm data here
-        self.scalerX_path = os.path.join(self.root, "processed", "data_scalerX.gz")
-        self.scalerY_path = os.path.join(self.root, "processed", "data_scalerY.gz")
+        self.scalerX_path = os.path.join(self.scaler_path, "data_scalerX.gz")
+        self.scalerY_path = os.path.join(self.scaler_path, "data_scalerY.gz")
         if not os.path.isfile(self.scalerX_path) or not os.path.isfile(self.scalerY_path):
             if len(scale_x_features_with):
                 dummy = np.array(data[scale_x_features_with])
